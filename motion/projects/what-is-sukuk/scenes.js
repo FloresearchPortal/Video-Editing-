@@ -23,8 +23,13 @@
   const BLD = `<rect x="30" y="20" width="140" height="180" rx="8" fill="#fff" ${S}/><rect x="20" y="192" width="160" height="14" rx="4" fill="#0B0F14"/>
      ${[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => `<rect x="${48 + c * 38}" y="${36 + r * 36}" width="26" height="22" rx="3" fill="${r === 1 && c === 1 ? C.g : "#E3F1F4"}" stroke="#0B0F14" stroke-width="4"/>`).join("")).join("")}
      <rect x="86" y="168" width="28" height="32" rx="3" fill="#C98A4B" stroke="#0B0F14" stroke-width="4"/>`;
-  const ROAD = `<path d="M70,200 L82,20 H118 L130,200 Z" fill="#5F6B66" ${S}/><path d="M100,34 V58 M100,82 V112 M100,138 V176" stroke="#FFD95A" stroke-width="8" stroke-linecap="round"/>
-     <path d="M10,200 H190" ${S}/><circle cx="34" cy="120" r="22" fill="${C.g}" ${S}/><path d="M34,142 V196" ${S}/><circle cx="166" cy="104" r="20" fill="${C.g}" ${S}/><path d="M166,124 V196" ${S}/>`;
+  // road = motorway toll plaza (client pick C on the road options sheet)
+  const ROAD = `<g stroke="#0B0F14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M0,182 L70,96 H170 L240,182 Z" fill="#5F6B66"/><rect x="20" y="20" width="200" height="34" rx="6" fill="#1F7A00"/>
+     <path d="M40,54 V110 M120,54 V104 M200,54 V110"/><rect x="58" y="80" width="30" height="34" rx="4" fill="#fff"/><rect x="152" y="80" width="30" height="34" rx="4" fill="#fff"/>
+     <path d="M88,100 H112" stroke="#E4002B" stroke-width="5"/><path d="M128,100 H152" stroke="#E4002B" stroke-width="5"/></g>
+     <text x="120" y="44" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="18" fill="#fff">TOLL PLAZA</text>
+     <path d="M120,124 V138 M120,150 V170" stroke="#FFD95A" stroke-width="6" stroke-linecap="round"/>`;
   // client-approved school van (Sukuk sheet)
   const VAN = `<g stroke="#0B0F14" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
     <path d="M40,220 V96 Q40,60 76,60 H372 Q398,60 414,82 L470,160 Q480,172 480,190 V220 Z" fill="#FFD95A"/><path d="M40,176 H480" stroke="#1F7A00" stroke-width="18"/>
@@ -114,7 +119,7 @@
   const bc = card(s4, { left: 150, top: 740, width: 360, height: 280 });
   art(bc, { left: 105, top: 26, width: 150, height: 160 }, 200, 210, BLD); txt(bc, { left: 0, top: 206, width: 360, textAlign: "center", font: "800 32px Manrope" }, "BUILDING");
   const rc = card(s4, { left: 570, top: 740, width: 360, height: 280 });
-  art(rc, { left: 105, top: 26, width: 150, height: 160 }, 200, 210, ROAD); txt(rc, { left: 0, top: 206, width: 360, textAlign: "center", font: "800 32px Manrope" }, "ROAD");
+  art(rc, { left: 80, top: 40, width: 200, height: 158 }, 240, 190, ROAD); txt(rc, { left: 0, top: 206, width: 360, textAlign: "center", font: "800 32px Manrope" }, "ROAD");
   show(bc, 26.8, 0.4, 24); show(rc, 27.54, 0.4, 24);
   const ah = bigChip(s4, 1080, "ASSET MEIN AAP KA HISSA", { font: "800 42px Manrope", background: C.g, borderColor: C.g }); show(ah, 28.9, 0.3, 16);
   OV.push(cert, bc, rc, ah);
@@ -145,7 +150,7 @@
   show(sood, 37.3, 0.35, 16); tl.set(x6, { scaleX: 0 }, 0); tl.to(x6, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 38.14);
   const nh = kin(s6, "PAR *NAHI*", { y: 560, size: 84, accent: C.red }); charsIn.rise(nh, 38.2, 0.02);
   const ab = card(s6, { left: 240, top: 720, width: 600, height: 300, border: `5px solid ${C.g}` });
-  art(ab, { left: 60, top: 40, width: 150, height: 160 }, 200, 210, BLD); art(ab, { left: 390, top: 40, width: 150, height: 160 }, 200, 210, ROAD);
+  art(ab, { left: 60, top: 40, width: 150, height: 160 }, 200, 210, BLD); art(ab, { left: 360, top: 50, width: 190, height: 150 }, 240, 190, ROAD);
   txt(ab, { left: 0, top: 220, width: 600, textAlign: "center", font: "800 40px Manrope", color: C.gt }, "ASSET PAR BASED ✓");
   show(ab, 38.8, 0.4, 24);
   OV.push(sood, ab);
