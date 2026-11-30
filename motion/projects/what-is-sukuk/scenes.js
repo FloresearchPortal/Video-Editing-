@@ -156,7 +156,8 @@
   const ac = card(s7, { left: 150, top: 400, width: 360, height: 300 });
   art(ac, { left: 105, top: 30, width: 150, height: 160 }, 200, 210, BLD); txt(ac, { left: 0, top: 220, width: 360, textAlign: "center", font: "800 34px Manrope" }, "ASSET");
   const ic = card(s7, { left: 570, top: 400, width: 360, height: 300 });
-  K.icon(ic, "bank", 100, 40, 160, 142); txt(ic, { left: 0, top: 220, width: 360, textAlign: "center", font: "800 34px Manrope" }, "ISSUER");
+  K.icon(ic, "bank", 100, 40, 160, 142).querySelectorAll("text").forEach((t) => t.remove());   // client: keep the bank icon, no "BANK" label
+  txt(ic, { left: 0, top: 220, width: 360, textAlign: "center", font: "800 34px Manrope" }, "ISSUER");
   show(ac, 40.62, 0.4, 24); show(ic, 41.5, 0.4, 24);
   const dp = bigChip(s7, 750, "PERFORMANCE PAR DEPEND", { font: "800 42px Manrope", borderColor: C.ink }); show(dp, 42.08, 0.3, 16);
   const risk = bigChip(s7, 880, `<svg viewBox="0 0 48 44" width="66" height="60" style="display:block"><path d="M24,3 L46,41 H2Z" fill="#FFD95A" stroke="#0B0F14" stroke-width="4" stroke-linejoin="round"/><path d="M24,16 V28 M24,34 V35" stroke="#0B0F14" stroke-width="5" stroke-linecap="round"/></svg>PEHLE DETAILS SAMJHEIN`, { font: "800 44px Manrope", background: C.ink, borderColor: C.ink, color: "#fff", display: "flex", alignItems: "center", gap: "18px", padding: "14px 44px" });
