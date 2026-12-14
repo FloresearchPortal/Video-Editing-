@@ -109,7 +109,7 @@
   txt(cover, { left: 0, top: 136, width: 276, textAlign: "center", font: "800 22px Manrope" }, "MEHNDI PLAYLIST");
   txt(p3.scr, { left: 16, top: 210, font: "700 15px Inter", color: C.mute }, "30 gaane · tayyar");
   const play = el(p3.scr, { left: 206, top: 198, width: 52, height: 52, borderRadius: 26, background: C.g, border: `3px solid ${C.ink}` },
-    `<svg viewBox="0 0 20 20" width="20" height="20" style="position:absolute;left:16px;top:13px"><path d="M6,3 L17,10 L6,17Z" fill="#0B0F14"/></svg>`);
+    `<svg viewBox="0 0 20 20" width="20" height="20" style="position:absolute;left:12.5px;top:13px"><path d="M6,3 L17,10 L6,17Z" fill="#0B0F14"/></svg>`);
   Array.from({ length: 7 }, (_, i) => el(p3.scr, { left: 0, top: 262 + i * 36, width: 276, height: 36, borderBottom: "1px solid #E3E9E5", display: "flex", alignItems: "center", gap: "8px", padding: "0 14px", boxSizing: "border-box", font: "600 15px Inter", color: C.text },
     `<span style="width:20px;font:700 13px 'IBM Plex Mono';color:#8A948F">${i + 1}</span>${NOTE(18)}<span>Mehndi gaana ${i + 1}</span>`));
   txt(p3.scr, { left: 0, top: 516, width: 276, textAlign: "center", font: "600 14px Inter", color: "#8A948F" }, "+ 23 aur");
