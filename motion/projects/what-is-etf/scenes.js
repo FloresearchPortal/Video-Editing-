@@ -125,12 +125,13 @@
     const r = el(s4, { left: 0, top: 260 + i * 100, width: 1080, textAlign: "center", font: "800 84px/1 Manrope", letterSpacing: "-.02em", color: C.text, whiteSpace: "nowrap" }, `<span style="color:${C.gt}">${a}</span>${b}`);
     show(r, t, 0.35, 20); out(r, 33.3, 0.25); return r; });
   const h4 = kin(s4, "*ETF* = PLAYLIST", { y: 250, size: 92 }); charsIn.rise(h4, 33.6, 0.02);
-  const pl = card(s4, { left: 290, top: 380, width: 500, height: 600, border: `5px solid ${C.g}` });
+  const pl = card(s4, { left: 290, top: 600, width: 500, height: 600,   // below the E/T/F rows (client: the card hid "ETF")
+    border: `5px solid ${C.g}` });
   el(pl, { left: 0, top: 0, width: 500, height: 84, borderRadius: "28px 28px 0 0", background: C.g, font: "800 32px/84px Manrope", textAlign: "center", color: C.ink }, "ETF · SHARES KI PLAYLIST");
   const rws = SYMS.slice(0, 8).map((s, i) => { const r = el(pl, { left: 30, top: 100 + i * 56, width: 440, height: 52, borderBottom: "1px solid #E3E9E5", display: "flex", alignItems: "center", gap: "14px", font: "800 30px Manrope", color: C.text },
     `<span style="width:30px;font:700 20px 'IBM Plex Mono';color:#8A948F">${i + 1}</span>${CANDLE}<span>${s}</span>`); show(r, 34.52 + i * 0.12, 0.3, 10); return r; });
   show(pl, 32.2, 0.4, 30);
-  const fl = bigChip(s4, 1030, "TAY SHUDA LIST ✓", { borderColor: C.g, color: C.gt }); show(fl, 37.34, 0.3, 16);
+  const fl = bigChip(s4, 1240, "TAY SHUDA LIST ✓", { borderColor: C.g, color: C.gt }); show(fl, 37.34, 0.3, 16);
   OV.push(pl, fl);
 
   // ═══ S5 38.4–44.2: buy and sell its units on PSX like a share (FloStocks app), and start small ═══
@@ -157,8 +158,9 @@
   const h6 = kin(s6, "EK NAHI, *KAI*", { y: 250, size: 100 }); charsIn.rise(h6, 44.3, 0.02);
   const stack = art(s6, { left: 490, top: 370, width: 100, height: 100 }, 100, 100, COIN); show(stack, 44.6, 0.35, 16);
   const one = card(s6, { left: 380, top: 540, width: 320, height: 120, border: `4px solid ${C.ink}` });
-  txt(one, { left: 0, top: 38, width: 320, textAlign: "center", font: "800 36px Manrope" }, "1 COMPANY");
-  const x1 = el(one, { left: "6%", top: "50%", width: "88%", height: 8, marginTop: -4, borderRadius: 4, background: C.red, transformOrigin: "0% 50%" });
+  txt(one, { left: 0, top: 0, width: 320, height: 120, display: "flex", alignItems: "center", justifyContent: "center", font: "800 36px/1 Manrope" }, "1 COMPANY");   // centred in the box (client)
+  const x1 = el(one, { left: 45, top: 56, width: 230, height: 8,   // strike centred on the text (client)
+    borderRadius: 4, background: C.red, transformOrigin: "0% 50%" });
   show(one, 45.8, 0.3, 14); tl.set(x1, { scaleX: 0 }, 0); tl.to(x1, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 46.3); out(one, 46.9, 0.2);
   const grid = SYMS.slice(0, 9).map((s, i) => { const r = Math.floor(i / 3), c = i % 3;
     const t = card(s6, { left: 160 + c * 260, top: 540 + r * 130, width: 240, height: 110, borderRadius: 22 });
